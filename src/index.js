@@ -1,4 +1,4 @@
-import './style.css'
+import './style.css';
+import { url } from './logic.js';
 
-console.log("Hey");
-
+console.log(url);

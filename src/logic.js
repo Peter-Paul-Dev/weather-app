@@ -1,3 +1,20 @@
-const nums = [1, 2, 3, 4, 5, 6];
+const url =
+  "https://weather.visualcrossing.com/" +
+  "VisualCrossingWebServices/rest/services/timeline/" +
+  "London,UK?unitGroup=metric&include=current";
 
-console.log(nums);
+async function getWeather() {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`Weather API error: ${response.status}`);
+  }
+
+  const data = await response.json();
+
+  console.log(data.currentConditions);
+}
+
+getWeather().catch(console.error);
+
+export { url };
