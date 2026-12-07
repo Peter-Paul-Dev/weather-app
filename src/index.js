@@ -1,5 +1,4 @@
 import './style.css';
-import { displayInfo } from './manipulate-dom.js';
 import { getWeather } from './logic.js';
 
 document.querySelector('#input-address').addEventListener('submit', (e) => {
@@ -8,7 +7,5 @@ document.querySelector('#input-address').addEventListener('submit', (e) => {
     const formData = new FormData(e.target);
 
     const userInputedAddress = formData.get('address');
-    getWeather(userInputedAddress);
+    getWeather(userInputedAddress).catch(console.error);
 })
-
-getWeather("London");
