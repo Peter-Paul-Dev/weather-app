@@ -1,4 +1,5 @@
 import './style.css';
-import { url } from './logic.js';
+import { london } from './logic.js';
+import { displayInfo } from './manipulate-dom.js';
 
-console.log(url);
+displayInfo(london).catch(console.error);
