@@ -4,6 +4,6 @@ export async function displayInfo(getWeatherPromise) {
   const searchResult = await getWeatherPromise;
 
   const address = document.createElement('ul');
-  address.textContent = searchResult.address;
+  address.textContent = searchResult.resolvedAddress;
   infoContainer.append(address);
 }
