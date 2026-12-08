@@ -12,3 +12,10 @@ export async function getWeather(loc) {
   console.log(locData);
   return locData;
 }
+
+export async function getSearchResult(obj) {
+  const searchResult = await getWeather(obj.get('address')).catch(
+    console.error,
+  );
+  return searchResult;
+}
