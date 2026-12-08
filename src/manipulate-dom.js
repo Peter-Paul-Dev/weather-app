@@ -31,22 +31,22 @@ function createRadioButtons() {
   const celsiusButton = document.createElement('input');
   celsiusButton.type = 'radio';
   celsiusButton.name = 'temp-unit';
-  celsiusButton.value = 'celsius';
-  celsiusButton.id = 'celsius';
+  celsiusButton.value = 'metric';
+  celsiusButton.id = 'metric';
   celsiusButton.checked = true;
 
   const celsiusLabel = document.createElement('label');
-  celsiusLabel.htmlFor = 'celsius';
+  celsiusLabel.htmlFor = 'metric';
   celsiusLabel.textContent = '°C';
 
   const fahrenheitButton = document.createElement('input');
   fahrenheitButton.type = 'radio';
   fahrenheitButton.name = 'temp-unit';
-  fahrenheitButton.value = 'fahrenheit';
-  fahrenheitButton.id = 'fahrenheit';
+  fahrenheitButton.value = 'us';
+  fahrenheitButton.id = 'us';
 
   const fahrenheitLabel = document.createElement('label');
-  fahrenheitLabel.htmlFor = 'fahrenheit';
+  fahrenheitLabel.htmlFor = 'us';
   fahrenheitLabel.textContent = '°F';
 
   buttonsContainer.append(
