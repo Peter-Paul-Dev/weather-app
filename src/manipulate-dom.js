@@ -5,6 +5,9 @@ function clearInfoContainer() {
 }
 
 async function displayWeatherInfo(getWeatherPromise) {
+  const weatherInfoContainer = document.createElement('div');
+  weatherInfoContainer.classList.add('weather-info');
+
   const searchResult = await getWeatherPromise;
   const currentConditions = searchResult.currentConditions;
   console.log(currentConditions);
@@ -19,7 +22,8 @@ async function displayWeatherInfo(getWeatherPromise) {
   feelsLike.textContent = `Feels like: ${currentConditions.feelslike}`;
 
   address.append(temperature, feelsLike);
-  infoContainer.append(address);
+  weatherInfoContainer.append(address);
+  infoContainer.append(weatherInfoContainer);
 }
 
 function createRadioButtons() {
