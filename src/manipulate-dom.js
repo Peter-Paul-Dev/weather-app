@@ -7,6 +7,29 @@ export async function displayInfo(getWeatherPromise) {
 
   infoContainer.textContent = '';
 
+  const buttonsContainer = document.createElement('div');
+  buttonsContainer.classList.add('radio-button-container');
+
+  const celsiusButton = document.createElement('input');
+  celsiusButton.type = 'radio';
+  celsiusButton.name = 'temp-unit';
+  celsiusButton.value = 'celsius';
+  celsiusButton.id = 'celsius';
+
+  const celsiusLabel = document.createElement('label');
+  celsiusLabel.htmlFor = 'celsius';
+  celsiusLabel.textContent = '°C';
+
+  const fahrenheitButton = document.createElement('input');
+  fahrenheitButton.type = 'radio';
+  fahrenheitButton.name = 'temp-unit';
+  fahrenheitButton.value = 'fahrenheit';
+  fahrenheitButton.id = 'fahrenheit';
+
+  const fahrenheitLabel = document.createElement('label');
+  fahrenheitLabel.htmlFor = 'fahrenheit';
+  fahrenheitLabel.textContent = '°F';
+
   const address = document.createElement('ul');
   address.textContent = searchResult.resolvedAddress;
 
@@ -16,6 +39,12 @@ export async function displayInfo(getWeatherPromise) {
   const feelsLike = document.createElement('li');
   feelsLike.textContent = `Feels like: ${currentConditions.feelslike}`;
 
+  buttonsContainer.append(
+    celsiusButton,
+    celsiusLabel,
+    fahrenheitButton,
+    fahrenheitLabel,
+  );
   address.append(temperature, feelsLike);
-  infoContainer.append(address);
+  infoContainer.append(buttonsContainer, address);
 }
