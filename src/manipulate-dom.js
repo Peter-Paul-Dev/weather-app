@@ -8,13 +8,14 @@ export async function displayInfo(getWeatherPromise) {
   infoContainer.textContent = '';
 
   const buttonsContainer = document.createElement('div');
-  buttonsContainer.classList.add('radio-button-container');
+  buttonsContainer.id = 'temp-radio-buttons';
 
   const celsiusButton = document.createElement('input');
   celsiusButton.type = 'radio';
   celsiusButton.name = 'temp-unit';
   celsiusButton.value = 'celsius';
   celsiusButton.id = 'celsius';
+  celsiusButton.checked = true;
 
   const celsiusLabel = document.createElement('label');
   celsiusLabel.htmlFor = 'celsius';

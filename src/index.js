@@ -16,3 +16,7 @@ document.querySelector('#input-address').addEventListener('submit', (e) => {
 
   displayInfo(getSearchResult());
 });
+
+document.querySelector('.info').addEventListener('change', (e) => {
+  console.log(e);
+});
