@@ -13,7 +13,7 @@ export async function getWeather(loc, unit = 'metric') {
   return locData;
 }
 
-export async function getSearchResult(obj, unit = 'metric') {
+export async function getSearchResult(obj, unit) {
   const searchResult = await getWeather(obj.get('address'), unit).catch(
     console.error,
   );
