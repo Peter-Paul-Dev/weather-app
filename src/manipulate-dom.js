@@ -1,13 +1,11 @@
 const infoContainer = document.querySelector('.info');
+const weatherInfoContainer = document.querySelector('.weather-info');
 
 function clearInfoContainer() {
   infoContainer.textContent = '';
 }
 
 async function displayWeatherInfo(getWeatherPromise) {
-  const weatherInfoContainer = document.createElement('div');
-  weatherInfoContainer.classList.add('weather-info');
-
   const searchResult = await getWeatherPromise;
   const currentConditions = searchResult.currentConditions;
   console.log(currentConditions);
@@ -27,7 +25,6 @@ async function displayWeatherInfo(getWeatherPromise) {
 }
 
 function clearWeatherInfo() {
-  const weatherInfoContainer = document.querySelector('.weather-info');
   weatherInfoContainer.textContent = '';
 }
 
