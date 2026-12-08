@@ -9,8 +9,6 @@ async function displayWeatherInfo(getWeatherPromise) {
   const currentConditions = searchResult.currentConditions;
   console.log(currentConditions);
 
-  infoContainer.textContent = '';
-
   const address = document.createElement('ul');
   address.textContent = searchResult.resolvedAddress;
 
