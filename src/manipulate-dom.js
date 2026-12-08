@@ -26,6 +26,11 @@ async function displayWeatherInfo(getWeatherPromise) {
   infoContainer.append(weatherInfoContainer);
 }
 
+function clearWeatherInfo() {
+  const weatherInfoContainer = document.querySelector('.weather-info');
+  weatherInfoContainer.textContent = '';
+}
+
 function createRadioButtons() {
   const buttonsContainer = document.createElement('div');
   buttonsContainer.id = 'temp-radio-buttons';
@@ -61,4 +66,9 @@ function createRadioButtons() {
   infoContainer.append(buttonsContainer);
 }
 
-export { clearInfoContainer, displayWeatherInfo, createRadioButtons };
+export {
+  clearInfoContainer,
+  displayWeatherInfo,
+  clearWeatherInfo,
+  createRadioButtons,
+};
