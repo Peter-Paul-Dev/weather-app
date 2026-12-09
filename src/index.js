@@ -16,6 +16,7 @@ document
   .addEventListener('submit', async (e) => {
     e.preventDefault();
     clearInfoContainer();
+    clearWeatherInfo();
 
     const formData = new FormData(e.target);
     const matchedLocation = await getSearchResult(formData);
