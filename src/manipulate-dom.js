@@ -13,13 +13,16 @@ async function displayWeatherInfo(getWeatherPromise) {
   const address = document.createElement('ul');
   address.textContent = searchResult.resolvedAddress;
 
+  const conditions = document.createElement('li');
+  conditions.textContent = `Conditions: ${currentConditions.conditions}`;
+
   const temperature = document.createElement('li');
   temperature.textContent = `Temperature: ${currentConditions.temp}`;
 
   const feelsLike = document.createElement('li');
   feelsLike.textContent = `Feels like: ${currentConditions.feelslike}`;
 
-  address.append(temperature, feelsLike);
+  address.append(conditions, temperature, feelsLike);
   weatherInfoContainer.append(address);
   infoContainer.append(weatherInfoContainer);
 }
