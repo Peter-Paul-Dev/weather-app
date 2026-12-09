@@ -14,7 +14,12 @@ async function displayWeatherInfo(getWeatherPromise) {
   address.textContent = searchResult.resolvedAddress;
 
   const conditions = document.createElement('li');
-  conditions.textContent = `Conditions: ${currentConditions.conditions}`;
+
+  const conditionsText = document.createElement('p');
+  conditionsText.textContent = `Conditions: ${currentConditions.conditions}`;
+
+  const conditionsIcon = document.createElement('img');
+  await displayConditionsIcon(currentConditions.icon, conditionsIcon);
 
   const temperature = document.createElement('li');
   temperature.textContent = `Temperature: ${currentConditions.temp}`;
@@ -22,9 +27,15 @@ async function displayWeatherInfo(getWeatherPromise) {
   const feelsLike = document.createElement('li');
   feelsLike.textContent = `Feels like: ${currentConditions.feelslike}`;
 
+  conditions.append(conditionsText, conditionsIcon);
   address.append(conditions, temperature, feelsLike);
   weatherInfoContainer.append(address);
   infoContainer.append(weatherInfoContainer);
+}
+
+async function displayConditionsIcon(para1, para2) {
+  const svgIcon = await import(`./assets/svg/second-set-color/${para1}.svg`);
+  para2.src = svgIcon.default;
 }
 
 function clearWeatherInfo() {
