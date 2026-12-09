@@ -1,3 +1,14 @@
 body {
   font-size: larger;
 }
+
+.conditions {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 0.5rem;
+}
+
+.weather-icon {
+  width: 3rem;
+  height: auto;
+}

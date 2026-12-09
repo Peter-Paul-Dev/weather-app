@@ -14,11 +14,13 @@ async function displayWeatherInfo(getWeatherPromise) {
   address.textContent = searchResult.resolvedAddress;
 
   const conditions = document.createElement('li');
+  conditions.classList.add('conditions');
 
   const conditionsText = document.createElement('p');
   conditionsText.textContent = `Conditions: ${currentConditions.conditions}`;
 
   const conditionsIcon = document.createElement('img');
+  conditionsIcon.classList.add('weather-icon');
   await displayConditionsIcon(currentConditions.icon, conditionsIcon);
 
   const temperature = document.createElement('li');
